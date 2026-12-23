@@ -9,7 +9,6 @@
  *   NETLIFY_TOKEN    - Netlify API token
  *   ROTATE_TOKEN     - token for POST /rotate endpoint
  */
-import { handle } from "hono/netlify";
 import { app } from "../index";
 import { NetlifyBlobsStorage } from "../storage/adapters/netlify-blobs";
 import type { Env } from "../storage/types";
@@ -25,4 +24,4 @@ const env: Env = {
   ROTATE_TOKEN: process.env.ROTATE_TOKEN,
 };
 
-export default handle(app, (req) => app.fetch(req, env));
+export default (req: Request) => app.fetch(req, env);

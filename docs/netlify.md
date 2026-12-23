@@ -3,6 +3,7 @@
 ## Deploy
 
 ```bash
+bun add @netlify/blobs
 npm i -g netlify-cli
 netlify login
 netlify init

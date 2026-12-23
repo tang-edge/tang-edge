@@ -4,6 +4,7 @@
 
 ```bash
 bun install
+bun add @vercel/kv
 npm i -g vercel
 vercel login
 vercel
@@ -15,12 +16,7 @@ Create `vercel.json` in project root:
 
 ```json
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
-  "functions": {
-    "api/**": {
-      "runtime": "nodejs20.x"
-    }
-  }
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
 }
 ```
 

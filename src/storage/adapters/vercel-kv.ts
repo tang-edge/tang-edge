@@ -8,7 +8,8 @@ const PREFIX = "tang:";
 
 export class VercelKVStorage implements TangStorage {
   async get(key: string): Promise<string | null> {
-    return kv.get<string>(PREFIX + key);
+    const value = await kv.get<unknown>(PREFIX + key);
+    return value === null || typeof value === "string" ? value : JSON.stringify(value);
   }
 
   async put(key: string, value: string): Promise<void> {
