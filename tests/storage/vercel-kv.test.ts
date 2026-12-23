@@ -8,7 +8,14 @@ const store = new Map<string, string>();
 
 mock.module("@vercel/kv", () => ({
   kv: {
-    get: async (key: string) => store.get(key) ?? null,
+    get: async (key: string) => {
+      const value = store.get(key) ?? null;
+      try {
+        return value && JSON.parse(value);
+      } catch {
+        return value;
+      }
+    },
     set: async (key: string, value: string) => {
       store.set(key, value);
     },

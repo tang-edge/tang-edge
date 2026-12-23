@@ -13,6 +13,7 @@
  *   AWS_REGION     - AWS region (default: eu-central-1)
  *   ROTATE_TOKEN   - token for POST /rotate endpoint
  */
+import { Hono } from "hono";
 import { handle } from "hono/aws-lambda";
 import { app } from "../index";
 import { DynamoDBStorage } from "../storage/adapters/dynamodb";
@@ -26,4 +27,7 @@ const env: Env = {
   ROTATE_TOKEN: process.env.ROTATE_TOKEN,
 };
 
-export const handler = handle(app, (req) => app.fetch(req, env));
+const lambda = new Hono();
+lambda.all("*", (c) => app.fetch(c.req.raw, env));
+
+export const handler = handle(lambda);

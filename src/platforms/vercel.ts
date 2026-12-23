@@ -12,7 +12,6 @@
  *   KV_REST_API_TOKEN  - Vercel KV token
  *   ROTATE_TOKEN       - token for POST /rotate endpoint
  */
-import { handle } from "hono/vercel";
 import { app } from "../index";
 import { VercelKVStorage } from "../storage/adapters/vercel-kv";
 import type { Env } from "../storage/types";
@@ -22,4 +21,6 @@ const env: Env = {
   ROTATE_TOKEN: process.env.ROTATE_TOKEN,
 };
 
-export default handle(app, (req) => app.fetch(req, env));
+export default {
+  fetch: (req: Request) => app.fetch(req, env),
+};
